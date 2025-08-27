@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moiz Saify | Full Stack Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        section {
+            padding: 80px 15%;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            padding: 12px 25px;
+            border-radius: 30px;
+            background: white;
+            color: #2a5298;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #ffb400;
+            color: white;
+        }
+
+        /* About */
+        .about {
+            background: #f9f9f9;
+        }
+
+        .about h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .about p {
+            max-width: 700px;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            background: #fff;
+        }
+
+        .stat {
+            margin: 20px;
+        }
+
+        .stat h3 {
+            font-size: 2rem;
+            color: #2a5298;
+        }
+
+        .stat p {
+            font-weight: 500;
+        }
+
+        /* Portfolio */
+        .portfolio {
+            background: #f9f9f9;
+        }
+
+        .portfolio h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card img {
+            width: 100%;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Footer */
+        footer {
+            background: #2a5298;
+            color: white;
+            text-align: center;
+            padding: 30px 15%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <img src="./moiz.jpg" style="width: 200px; height: 200px; border-radius: 50%;" alt="">
+        <h1>Hi, I'm Moiz Saify</h1>
+        <p>Full Stack Developer | HTML, CSS, JavaScript, React.js</p>
+        <a href="#portfolio" class="btn-primary">View My Work</a>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>About Me</h2>
+        <p>
+            I'm a passionate full stack developer with expertise in building modern, scalable, and user-friendly web
+            applications.
+            Skilled in HTML, CSS, JavaScript, and React.js, I enjoy turning complex problems into simple, beautiful, and
+            intuitive solutions.
+        </p>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" id="stats">
+        <div class="stat">
+            <h3 class="counter" data-target="4">0</h3>
+            <p>Years Experience</p>
+        </div>
+        <div class="stat">
+            <h3 class="counter" data-target="30">0</h3>
+            <p>Projects Completed</p>
+        </div>
+        <div class="stat">
+            <h3 class="counter" data-target="10">0</h3>
+            <p>Happy Clients</p>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="portfolio" id="portfolio">
+        <h2>My Portfolio</h2>
+        <div class="grid">
+            <div class="card"><img
+                    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+                    alt="Project 1"></div>
+            <div class="card"><img
+                    src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80"
+                    alt="Project 2"></div>
+            <div class="card"><img
+                    src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80"
+                    alt="Project 3"></div>
+            <div class="card"><img
+                    src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&fit=crop&w=400&q=80"
+                    alt="Project 4"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Moiz Saify | Full Stack Developer</p>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Smooth scroll
+        $('a[href^="#"]').on('click', function (e) {
+            e.preventDefault();
+            $('html, body').animate({ scrollTop: $($(this).attr('href')).offset().top }, 600);
+        });
+
+        // Counter Animation
+        $('.counter').each(function () {
+            var $this = $(this), target = +$this.data('target');
+            $({ countNum: $this.text() }).animate({ countNum: target }, {
+                duration: 2000,
+                easing: 'swing',
+                step: function () { $this.text(Math.floor(this.countNum)); },
+                complete: function () { $this.text(this.countNum); }
+            });
+        });
+    </script>
+</body>
+
+</html>
